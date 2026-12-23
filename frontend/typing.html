@@ -1,53 +1,102 @@
-```html
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TypeStar - Typing Test</title>
-    <link rel="stylesheet" href="css/typing.css">
+
+    <title>TypeStar - Typing Speed Test</title>
+
+    <!-- CSS CONNECTION -->
+    <link rel="stylesheet" href="typing.css">
 </head>
+
 <body>
 
-<header>
-    <h2>⭐ TypeStar</h2>
-    <nav>
-        <a href="index.html">Home</a>
-        <a href="typing.html">Typing Test</a>
-        <a href="leaderboard.html">Leaderboard</a>
-    </nav>
-</header>
+    <!-- HEADER -->
+    <header>
+        <h2>⭐ TypeStar</h2>
 
-<main class="container">
-    <h1>Typing Speed Test</h1>
-    <p>Test your typing speed and accuracy!</p>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="typing.html">Typing Test</a>
+            <a href="leaderboard.html">Leaderboard</a>
+            <a href="login.html">Login</a>
+        </nav>
+    </header>
 
-    <div class="timer-options">
-        <button onclick="startTest(30)">30 Seconds</button>
-        <button onclick="startTest(60)">60 Seconds</button>
-        <button onclick="startTest(120)">120 Seconds</button>
-    </div>
+    <!-- MAIN CONTENT -->
+    <main class="container">
 
-    <div class="stats">
-        <div>Time: <span id="time">60</span></div>
-        <div>WPM: <span id="wpm">0</span></div>
-        <div>Accuracy: <span id="accuracy">100</span>%</div>
-        <div>Mistakes: <span id="mistakes">0</span></div>
-    </div>
+        <h1>Typing Speed Test</h1>
 
-    <div id="paragraph">
-        The quick brown fox jumps over the lazy dog.
-        Practice typing every day to improve your speed
-        and accuracy. Consistent practice makes you better.
-    </div>
+        <p>Improve your typing speed and accuracy!</p>
 
-    <textarea id="typingArea"
-        placeholder="Click a timer and start typing..."
-        disabled></textarea>
+        <!-- ERROR MESSAGE -->
+        <p id="errorMessage" role="alert"></p>
 
-    <button id="restart" onclick="resetTest()">Restart Test</button>
-</main>
+        <!-- TIMER OPTIONS -->
+        <div class="timer-options">
 
-<script src="js/typing.js"></script>
+            <button type="button" onclick="startTest(30)">
+                30 Seconds
+            </button>
+
+            <button type="button" onclick="startTest(60)">
+                60 Seconds
+            </button>
+
+            <button type="button" onclick="startTest(120)">
+                120 Seconds
+            </button>
+
+        </div>
+
+        <!-- STATISTICS -->
+        <div class="stats">
+
+            <div>Time: <span id="time">0</span></div>
+
+            <div>WPM: <span id="wpm">0</span></div>
+
+            <div>Accuracy:
+                <span id="accuracy">100</span>%
+            </div>
+
+            <div>Mistakes:
+                <span id="mistakes">0</span>
+            </div>
+
+        </div>
+
+        <!-- TYPING PARAGRAPH -->
+        <div id="paragraph">
+            The quick brown fox jumps over the lazy dog.
+            Practice typing every day to improve your speed
+            and accuracy. Consistent practice makes you better.
+        </div>
+
+        <!-- TYPING AREA -->
+        <textarea
+            id="typingArea"
+            placeholder="Select a timer and start typing..."
+            disabled
+            spellcheck="false">
+        </textarea>
+
+        <!-- RESTART BUTTON -->
+        <button type="button" onclick="resetTest()">
+            Restart Test
+        </button>
+
+        <!-- RESULT -->
+        <div id="result"></div>
+
+    </main>
+
+    <!-- JAVASCRIPT CONNECTION -->
+    <script src="typing.js"></script>
+
 </body>
 </html>
