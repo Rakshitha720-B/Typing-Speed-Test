@@ -1,14 +1,31 @@
 
 document.addEventListener("DOMContentLoaded", function () {
 
+    // GET HTML ELEMENTS
     const paragraphElement = document.getElementById("paragraph");
     const typingArea = document.getElementById("typingArea");
 
-    if (!paragraphElement || !typingArea) {
-        console.error("Typing HTML elements not found!");
+    const timeDisplay = document.getElementById("time");
+    const wpmDisplay = document.getElementById("wpm");
+    const accuracyDisplay = document.getElementById("accuracy");
+    const mistakesDisplay = document.getElementById("mistakes");
+    const resultDisplay = document.getElementById("result");
+
+    // CHECK HTML CONNECTION
+    if (
+        !paragraphElement ||
+        !typingArea ||
+        !timeDisplay ||
+        !wpmDisplay ||
+        !accuracyDisplay ||
+        !mistakesDisplay ||
+        !resultDisplay
+    ) {
+        console.error("Error: Required HTML elements are missing.");
         return;
     }
 
+    // GET PARAGRAPH
     const paragraph = paragraphElement.innerText
         .replace(/\s+/g, " ")
         .trim();
@@ -20,12 +37,7 @@ document.addEventListener("DOMContentLoaded", function () {
     let finished = false;
     let startTime = 0;
 
-    const timeDisplay = document.getElementById("time");
-    const wpmDisplay = document.getElementById("wpm");
-    const accuracyDisplay = document.getElementById("accuracy");
-    const mistakesDisplay = document.getElementById("mistakes");
-    const resultDisplay = document.getElementById("result");
-
+    // START TEST
     function startTest(seconds) {
 
         clearInterval(timer);
@@ -38,21 +50,25 @@ document.addEventListener("DOMContentLoaded", function () {
 
         typingArea.value = "";
         typingArea.disabled = false;
-        typingArea.focus();
+        typingArea.maxLength = paragraph.length;
 
         timeDisplay.innerText = timeLeft;
         wpmDisplay.innerText = 0;
         accuracyDisplay.innerText = 100;
         mistakesDisplay.innerText = 0;
         resultDisplay.innerText = "";
+
+        typingArea.focus();
     }
 
+    // CALCULATE RESULTS
     function calculateResults() {
 
         const typed = typingArea.value;
         let mistakes = 0;
 
         for (let i = 0; i < typed.length; i++) {
+
             if (typed[i] !== paragraph[i]) {
                 mistakes++;
             }
@@ -66,20 +82,25 @@ document.addEventListener("DOMContentLoaded", function () {
                 (correctCharacters / typed.length) * 100
             );
 
-        const elapsedMinutes = Math.max(
-            (Date.now() - startTime) / 60000,
-            1 / 60
-        );
+        let elapsedMinutes = 0;
 
-        const wpm = Math.round(
-            (correctCharacters / 5) / elapsedMinutes
-        );
+        if (started) {
+            elapsedMinutes =
+                (Date.now() - startTime) / 60000;
+        }
+
+        const wpm = elapsedMinutes > 0
+            ? Math.round(
+                (correctCharacters / 5) / elapsedMinutes
+            )
+            : 0;
 
         wpmDisplay.innerText = wpm;
         accuracyDisplay.innerText = accuracy;
         mistakesDisplay.innerText = mistakes;
     }
 
+    // UPDATE TIMER
     function updateTimer() {
 
         if (finished) return;
@@ -97,6 +118,7 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     }
 
+    // FINISH TEST
     function finishTest() {
 
         if (finished) return;
@@ -109,17 +131,17 @@ document.addEventListener("DOMContentLoaded", function () {
 
         typingArea.disabled = true;
 
-        timeDisplay.innerText = timeLeft;
-
         resultDisplay.innerText =
             "Test completed! Great work!";
     }
 
+    // TYPING EVENT
     typingArea.addEventListener("input", function () {
 
         if (finished) return;
 
         if (!started) {
+
             started = true;
             startTime = Date.now();
 
@@ -133,6 +155,7 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     });
 
+    // RESTART TEST
     function resetTest() {
 
         clearInterval(timer);
@@ -150,15 +173,17 @@ document.addEventListener("DOMContentLoaded", function () {
         wpmDisplay.innerText = 0;
         accuracyDisplay.innerText = 100;
         mistakesDisplay.innerText = 0;
-        resultDisplay.innerText = "";
+
+        resultDisplay.innerText =
+            "Select a timer to start a new test.";
     }
 
-    // Make functions accessible to HTML buttons
+    // MAKE FUNCTIONS AVAILABLE TO HTML BUTTONS
     window.startTest = startTest;
     window.resetTest = resetTest;
 
-    resetTest();
-
-    console.log("TypeStar JavaScript connected successfully!");
+    // INITIAL SETTINGS
+    typingArea.disabled = true;
+    timeDisplay.innerText = 60;
 
 });
