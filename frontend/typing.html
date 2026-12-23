@@ -1,102 +1,96 @@
 
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>TypeStar - Typing Speed Test</title>
 
-    <!-- CSS CONNECTION -->
     <link rel="stylesheet" href="typing.css">
+    <script src="typing.js" defer></script>
 </head>
 
 <body>
 
-    <!-- HEADER -->
-    <header>
+    <!-- Navigation -->
+    <nav class="navbar">
         <h2>⭐ TypeStar</h2>
 
-        <nav>
+        <div class="nav-links">
             <a href="index.html">Home</a>
-            <a href="typing.html">Typing Test</a>
             <a href="login.html">Login</a>
-        </nav>
-    </header>
+            <a href="register.html">Register</a>
+        </div>
+    </nav>
 
-    <!-- MAIN CONTENT -->
-    <main class="container">
+    <!-- Main Typing Test -->
+    <main class="typing-container">
 
         <h1>Typing Speed Test</h1>
+        <p class="subtitle">Test your typing speed and accuracy!</p>
 
-        <p>Improve your typing speed and accuracy!</p>
+        <!-- Duration Selection -->
+        <h3>Select Test Duration</h3>
 
-        <!-- ERROR MESSAGE -->
-        <p id="errorMessage" role="alert"></p>
-
-        <!-- TIMER OPTIONS -->
-        <!-- TIMER OPTIONS -->
-<div class="timer-options">
-
-    <button type="button" onclick="startTest(30)">
-        30 Seconds
-    </button>
-
-    <button type="button" onclick="startTest(60)">
-        60 Seconds
-    </button>
-
-    <button type="button" onclick="startTest(120)">
-        120 Seconds
-    </button>
-
-</div>
-
-        <!-- STATISTICS -->
-        <div class="stats">
-
-            <div>Time: <span id="time">0</span></div>
-
-            <div>WPM: <span id="wpm">0</span></div>
-
-            <div>Accuracy:
-                <span id="accuracy">100</span>%
-            </div>
-
-            <div>Mistakes:
-                <span id="mistakes">0</span>
-            </div>
-
+        <div class="duration-buttons">
+            <button type="button" data-duration="30">30 Seconds</button>
+            <button type="button" data-duration="60">60 Seconds</button>
+            <button type="button" data-duration="120">120 Seconds</button>
         </div>
 
-        <!-- TYPING PARAGRAPH -->
-        <div id="paragraph">
-            The quick brown fox jumps over the lazy dog.
-            Practice typing every day to improve your speed
-            and accuracy. Consistent practice makes you better.
+        <!-- Timer -->
+        <div class="timer-box">
+            <h2 id="timer">Time: 0</h2>
         </div>
 
-        <!-- TYPING AREA -->
+        <!-- Typing Paragraph -->
+        <div class="typing-text">
+            <p id="paragraph">The quick brown fox jumps over the lazy dog. Learning typing improves your speed and accuracy. Practice every day to become a better typist.</p>
+        </div>
+
+        <!-- Typing Area -->
         <textarea
-            id="typingArea"
-            placeholder="Select a timer and start typing..."
+            id="typingInput"
+            placeholder="Select a duration and start typing here..."
             disabled
-            spellcheck="false">
-        </textarea>
+            spellcheck="false"
+            autocomplete="off"
+        ></textarea>
 
-        <!-- RESTART BUTTON -->
-        <button type="button" onclick="resetTest()">
+        <!-- Results -->
+        <div class="result-container">
+
+            <div class="result-box">
+                <h2 id="wpm">0</h2>
+                <p>Typing Speed (WPM)</p>
+            </div>
+
+            <div class="result-box">
+                <h2 id="accuracy">100%</h2>
+                <p>Accuracy</p>
+            </div>
+
+            <div class="result-box">
+                <h2 id="mistakes">0</h2>
+                <p>Mistakes</p>
+            </div>
+
+        </div>
+
+        <!-- Restart -->
+        <button type="button" id="restartButton" class="restart-button">
             Restart Test
         </button>
 
-        <!-- RESULT -->
-        <div id="result"></div>
+        <p id="message">Select a duration to begin.</p>
 
     </main>
 
-    <!-- JAVASCRIPT CONNECTION -->
-    <script src="typing.js"></script>
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 TypeStar | Improve Your Typing Skills</p>
+    </footer>
 
 </body>
 </html>
