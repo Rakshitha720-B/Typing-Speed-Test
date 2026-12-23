@@ -4,19 +4,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>TypeStar - Typing Speed Test</title>
-
+    <title>TypeStar - Typing Test</title>
     <link rel="stylesheet" href="typing.css">
-    <script src="typing.js" defer></script>
 </head>
 
 <body>
 
-    <!-- Navigation -->
     <nav class="navbar">
         <h2>⭐ TypeStar</h2>
-
         <div class="nav-links">
             <a href="index.html">Home</a>
             <a href="login.html">Login</a>
@@ -24,41 +19,36 @@
         </div>
     </nav>
 
-    <!-- Main Typing Test -->
     <main class="typing-container">
 
         <h1>Typing Speed Test</h1>
         <p class="subtitle">Test your typing speed and accuracy!</p>
 
-        <!-- Duration Selection -->
         <h3>Select Test Duration</h3>
 
         <div class="duration-buttons">
-            <button type="button" data-duration="30">30 Seconds</button>
-            <button type="button" data-duration="60">60 Seconds</button>
-            <button type="button" data-duration="120">120 Seconds</button>
+            <button type="button" onclick="startTest(30)">30 Seconds</button>
+            <button type="button" onclick="startTest(60)">60 Seconds</button>
+            <button type="button" onclick="startTest(120)">120 Seconds</button>
         </div>
 
-        <!-- Timer -->
         <div class="timer-box">
             <h2 id="timer">Time: 0</h2>
         </div>
 
-        <!-- Typing Paragraph -->
-        <div class="typing-text">
-            <p id="paragraph">The quick brown fox jumps over the lazy dog. Learning typing improves your speed and accuracy. Practice every day to become a better typist.</p>
+        <div class="typing-text" id="paragraph">
+            The quick brown fox jumps over the lazy dog.
+            Learning typing improves your speed and accuracy.
+            Practice every day to become a better typist.
         </div>
 
-        <!-- Typing Area -->
         <textarea
             id="typingInput"
-            placeholder="Select a duration and start typing here..."
+            placeholder="Select a duration and start typing..."
             disabled
             spellcheck="false"
-            autocomplete="off"
         ></textarea>
 
-        <!-- Results -->
         <div class="result-container">
 
             <div class="result-box">
@@ -78,19 +68,138 @@
 
         </div>
 
-        <!-- Restart -->
-        <button type="button" id="restartButton" class="restart-button">
-            Restart Test
-        </button>
+        <button type="button" onclick="resetTest()">Restart Test</button>
 
         <p id="message">Select a duration to begin.</p>
 
     </main>
 
-    <!-- Footer -->
-    <footer>
-        <p>© 2026 TypeStar | Improve Your Typing Skills</p>
-    </footer>
+    <script>
+        const input = document.getElementById("typingInput");
+        const timerDisplay = document.getElementById("timer");
+        const wpmDisplay = document.getElementById("wpm");
+        const accuracyDisplay = document.getElementById("accuracy");
+        const mistakesDisplay = document.getElementById("mistakes");
+        const message = document.getElementById("message");
+
+        const originalText = document.getElementById("paragraph")
+            .innerText.replace(/\s+/g, " ").trim();
+
+        let duration = 0;
+        let timeLeft = 0;
+        let interval = null;
+        let started = false;
+        let finished = false;
+
+        function startTest(seconds) {
+            clearInterval(interval);
+
+            duration = seconds;
+            timeLeft = seconds;
+            started = false;
+            finished = false;
+
+            input.value = "";
+            input.disabled = false;
+            input.focus();
+
+            timerDisplay.textContent = "Time: " + timeLeft;
+            message.textContent = "Start typing now!";
+
+            wpmDisplay.textContent = "0";
+            accuracyDisplay.textContent = "100%";
+            mistakesDisplay.textContent = "0";
+
+            interval = setInterval(function () {
+                if (!started || finished) return;
+
+                timeLeft--;
+                timerDisplay.textContent = "Time: " + timeLeft;
+
+                updateResults();
+
+                if (timeLeft <= 0) {
+                    finishTest();
+                }
+            }, 1000);
+        }
+
+        function updateResults() {
+            const typed = input.value;
+            let correct = 0;
+            let mistakes = 0;
+
+            for (let i = 0; i < typed.length; i++) {
+                if (i < originalText.length &&
+                    typed[i] === originalText[i]) {
+                    correct++;
+                } else {
+                    mistakes++;
+                }
+            }
+
+            const accuracy = typed.length === 0
+                ? 100
+                : (correct / typed.length) * 100;
+
+            const elapsed = Math.max(1, duration - timeLeft);
+            const minutes = elapsed / 60;
+            const wpm = Math.round((correct / 5) / minutes);
+
+            wpmDisplay.textContent = wpm;
+            accuracyDisplay.textContent = accuracy.toFixed(1) + "%";
+            mistakesDisplay.textContent = mistakes;
+        }
+
+        input.addEventListener("input", function () {
+            if (finished) return;
+
+            if (!started) {
+                started = true;
+                message.textContent = "Keep typing!";
+            }
+
+            updateResults();
+
+            if (input.value.length >= originalText.length) {
+                finishTest();
+            }
+        });
+
+        function finishTest() {
+            if (finished) return;
+
+            finished = true;
+            started = false;
+
+            clearInterval(interval);
+            input.disabled = true;
+
+            updateResults();
+            message.textContent = "Test completed! Great work.";
+        }
+
+        function resetTest() {
+            clearInterval(interval);
+
+            started = false;
+            finished = false;
+            duration = 0;
+            timeLeft = 0;
+
+            input.value = "";
+            input.disabled = true;
+
+            timerDisplay.textContent = "Time: 0";
+            wpmDisplay.textContent = "0";
+            accuracyDisplay.textContent = "100%";
+            mistakesDisplay.textContent = "0";
+
+            message.textContent = "Select a duration to begin.";
+        }
+
+        resetTest();
+    </script>
 
 </body>
 </html>
