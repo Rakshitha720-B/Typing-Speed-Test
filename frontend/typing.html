@@ -1,53 +1,205 @@
-```html
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>TypeStar - Typing Test</title>
-    <link rel="stylesheet" href="css/typing.css">
+    <link rel="stylesheet" href="typing.css">
 </head>
+
 <body>
 
-<header>
-    <h2>⭐ TypeStar</h2>
-    <nav>
-        <a href="index.html">Home</a>
-        <a href="typing.html">Typing Test</a>
-        <a href="leaderboard.html">Leaderboard</a>
+    <nav class="navbar">
+        <h2>⭐ TypeStar</h2>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="login.html">Login</a>
+            <a href="register.html">Register</a>
+        </div>
     </nav>
-</header>
 
-<main class="container">
-    <h1>Typing Speed Test</h1>
-    <p>Test your typing speed and accuracy!</p>
+    <main class="typing-container">
 
-    <div class="timer-options">
-        <button onclick="startTest(30)">30 Seconds</button>
-        <button onclick="startTest(60)">60 Seconds</button>
-        <button onclick="startTest(120)">120 Seconds</button>
-    </div>
+        <h1>Typing Speed Test</h1>
+        <p class="subtitle">Test your typing speed and accuracy!</p>
 
-    <div class="stats">
-        <div>Time: <span id="time">60</span></div>
-        <div>WPM: <span id="wpm">0</span></div>
-        <div>Accuracy: <span id="accuracy">100</span>%</div>
-        <div>Mistakes: <span id="mistakes">0</span></div>
-    </div>
+        <h3>Select Test Duration</h3>
 
-    <div id="paragraph">
-        The quick brown fox jumps over the lazy dog.
-        Practice typing every day to improve your speed
-        and accuracy. Consistent practice makes you better.
-    </div>
+        <div class="duration-buttons">
+            <button type="button" onclick="startTest(30)">30 Seconds</button>
+            <button type="button" onclick="startTest(60)">60 Seconds</button>
+            <button type="button" onclick="startTest(120)">120 Seconds</button>
+        </div>
 
-    <textarea id="typingArea"
-        placeholder="Click a timer and start typing..."
-        disabled></textarea>
+        <div class="timer-box">
+            <h2 id="timer">Time: 0</h2>
+        </div>
 
-    <button id="restart" onclick="resetTest()">Restart Test</button>
-</main>
+        <div class="typing-text" id="paragraph">
+            The quick brown fox jumps over the lazy dog.
+            Learning typing improves your speed and accuracy.
+            Practice every day to become a better typist.
+        </div>
 
-<script src="js/typing.js"></script>
+        <textarea
+            id="typingInput"
+            placeholder="Select a duration and start typing..."
+            disabled
+            spellcheck="false"
+        ></textarea>
+
+        <div class="result-container">
+
+            <div class="result-box">
+                <h2 id="wpm">0</h2>
+                <p>Typing Speed (WPM)</p>
+            </div>
+
+            <div class="result-box">
+                <h2 id="accuracy">100%</h2>
+                <p>Accuracy</p>
+            </div>
+
+            <div class="result-box">
+                <h2 id="mistakes">0</h2>
+                <p>Mistakes</p>
+            </div>
+
+        </div>
+
+        <button type="button" onclick="resetTest()">Restart Test</button>
+
+        <p id="message">Select a duration to begin.</p>
+
+    </main>
+
+    <script>
+        const input = document.getElementById("typingInput");
+        const timerDisplay = document.getElementById("timer");
+        const wpmDisplay = document.getElementById("wpm");
+        const accuracyDisplay = document.getElementById("accuracy");
+        const mistakesDisplay = document.getElementById("mistakes");
+        const message = document.getElementById("message");
+
+        const originalText = document.getElementById("paragraph")
+            .innerText.replace(/\s+/g, " ").trim();
+
+        let duration = 0;
+        let timeLeft = 0;
+        let interval = null;
+        let started = false;
+        let finished = false;
+
+        function startTest(seconds) {
+            clearInterval(interval);
+
+            duration = seconds;
+            timeLeft = seconds;
+            started = false;
+            finished = false;
+
+            input.value = "";
+            input.disabled = false;
+            input.focus();
+
+            timerDisplay.textContent = "Time: " + timeLeft;
+            message.textContent = "Start typing now!";
+
+            wpmDisplay.textContent = "0";
+            accuracyDisplay.textContent = "100%";
+            mistakesDisplay.textContent = "0";
+
+            interval = setInterval(function () {
+                if (!started || finished) return;
+
+                timeLeft--;
+                timerDisplay.textContent = "Time: " + timeLeft;
+
+                updateResults();
+
+                if (timeLeft <= 0) {
+                    finishTest();
+                }
+            }, 1000);
+        }
+
+        function updateResults() {
+            const typed = input.value;
+            let correct = 0;
+            let mistakes = 0;
+
+            for (let i = 0; i < typed.length; i++) {
+                if (i < originalText.length &&
+                    typed[i] === originalText[i]) {
+                    correct++;
+                } else {
+                    mistakes++;
+                }
+            }
+
+            const accuracy = typed.length === 0
+                ? 100
+                : (correct / typed.length) * 100;
+
+            const elapsed = Math.max(1, duration - timeLeft);
+            const minutes = elapsed / 60;
+            const wpm = Math.round((correct / 5) / minutes);
+
+            wpmDisplay.textContent = wpm;
+            accuracyDisplay.textContent = accuracy.toFixed(1) + "%";
+            mistakesDisplay.textContent = mistakes;
+        }
+
+        input.addEventListener("input", function () {
+            if (finished) return;
+
+            if (!started) {
+                started = true;
+                message.textContent = "Keep typing!";
+            }
+
+            updateResults();
+
+            if (input.value.length >= originalText.length) {
+                finishTest();
+            }
+        });
+
+        function finishTest() {
+            if (finished) return;
+
+            finished = true;
+            started = false;
+
+            clearInterval(interval);
+            input.disabled = true;
+
+            updateResults();
+            message.textContent = "Test completed! Great work.";
+        }
+
+        function resetTest() {
+            clearInterval(interval);
+
+            started = false;
+            finished = false;
+            duration = 0;
+            timeLeft = 0;
+
+            input.value = "";
+            input.disabled = true;
+
+            timerDisplay.textContent = "Time: 0";
+            wpmDisplay.textContent = "0";
+            accuracyDisplay.textContent = "100%";
+            mistakesDisplay.textContent = "0";
+
+            message.textContent = "Select a duration to begin.";
+        }
+
+        resetTest();
+    </script>
+
 </body>
 </html>

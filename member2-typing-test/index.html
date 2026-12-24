@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Typing Speed Test</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Typing Speed Test</h1>
+
+        <p class="subtitle">
+            Test your typing speed and improve your accuracy!
+        </p>
+
+        <!-- Paragraph Selection -->
+
+        <div class="settings">
+
+            <div>
+                <label>Select Paragraph:</label>
+
+                <select id="paragraphSelect">
+
+                    <option value="0">Paragraph 1</option>
+
+                    <option value="1">Paragraph 2</option>
+
+                    <option value="2">Paragraph 3</option>
+
+                </select>
+            </div>
+
+            <!-- Timer Selection -->
+
+            <div>
+
+                <label>Select Time:</label>
+
+                <select id="timeSelect">
+
+                    <option value="30">30 Seconds</option>
+
+                    <option value="60">60 Seconds</option>
+
+                    <option value="120">120 Seconds</option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+        <!-- Paragraph Display -->
+
+        <div class="paragraph-box">
+
+            <h3>Type the following paragraph:</h3>
+
+            <p id="paragraph"></p>
+
+        </div>
+
+        <!-- Typing Area -->
+
+        <textarea
+            id="typingArea"
+            placeholder="Click Start Test and begin typing here..."
+            disabled>
+        </textarea>
+
+        <!-- Timer -->
+
+        <div class="timer">
+
+            Time Remaining:
+
+            <span id="timer">30</span> seconds
+
+        </div>
+
+        <!-- Buttons -->
+
+        <div class="buttons">
+
+            <button id="startBtn">Start Test</button>
+
+            <button id="resetBtn">Reset Test</button>
+
+        </div>
+
+        <!-- Results -->
+
+        <div class="results">
+
+            <div class="result-card">
+
+                <h3>WPM</h3>
+
+                <p id="wpm">0</p>
+
+            </div>
+
+            <div class="result-card">
+
+                <h3>Accuracy</h3>
+
+                <p id="accuracy">0%</p>
+
+            </div>
+
+            <div class="result-card">
+
+                <h3>Mistakes</h3>
+
+                <p id="mistakes">0</p>
+
+            </div>
+
+        </div>
+
+        <p id="message"></p>
+
+    </div>
+
+    <script src="typing-test.js"></script>
+
+</body>
+
+</html>
